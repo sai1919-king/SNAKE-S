@@ -57,7 +57,8 @@ function setDirection(name){
   if(d.x!==-dir.x||d.y!==-dir.y)nextDir=d;
   if(!running&&!paused)start();
 }
-difficultySelect.addEventListener('change',()=>{difficulty=difficultySelect.value;localStorage.setItem('snake-difficulty',difficulty);applySpeed()});\ndocument.querySelector('#start').onclick=start;
+difficultySelect.addEventListener('change',()=>{difficulty=difficultySelect.value;localStorage.setItem('snake-difficulty',difficulty);applySpeed()});
+document.querySelector('#start').onclick=start;
 document.querySelector('#pause').onclick=()=>{if(gameOver)return;if(running){stop();paused=true;message.textContent='PAUSED'}else if(paused)start()};
 document.querySelector('#reset').onclick=init;
 document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>setDirection(b.dataset.dir)));
