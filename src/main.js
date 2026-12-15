@@ -14,6 +14,7 @@ function randomFood(){let p;do{p={x:Math.floor(Math.random()*N),y:Math.floor(Mat
 function init(){
   if(resetTimer){clearTimeout(resetTimer);resetTimer=null}
   stop();paused=false;gameOver=false;
+  difficultySelect.disabled=false;
   snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};nextDir=dir;
   score=0;food=randomFood();scoreEl.textContent='0';levelEl.textContent='1';
   draw();message.textContent='PRESS START';
@@ -49,7 +50,11 @@ function tick(){
   draw();
   if(timer){clearInterval(timer);timer=setInterval(tick,currentSpeed())}
 }
-function start(){if(running||gameOver)return;paused=false;running=true;message.textContent='';timer=setInterval(tick,currentSpeed())}
+function start(){
+  if(running||gameOver)return;
+  paused=false;running=true;difficultySelect.disabled=true;message.textContent='';
+  timer=setInterval(tick,currentSpeed());
+}
 function setDirection(name){
   if(gameOver)return;
   const map={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},d=map[name];
@@ -57,7 +62,11 @@ function setDirection(name){
   if(d.x!==-dir.x||d.y!==-dir.y)nextDir=d;
   if(!running&&!paused)start();
 }
-difficultySelect.addEventListener('change',()=>{difficulty=difficultySelect.value;localStorage.setItem('snake-difficulty',difficulty);applySpeed()});
+difficultySelect.addEventListener('change',()=>{
+  if(running||paused||gameOver)return;
+  difficulty=difficultySelect.value;
+  localStorage.setItem('snake-difficulty',difficulty);
+});
 document.querySelector('#start').onclick=start;
 document.querySelector('#pause').onclick=()=>{if(gameOver)return;if(running){stop();paused=true;message.textContent='PAUSED'}else if(paused)start()};
 document.querySelector('#reset').onclick=init;
