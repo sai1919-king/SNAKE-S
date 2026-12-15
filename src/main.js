@@ -1,6 +1,6 @@
 import './style.css';
 const board=document.querySelector('#board'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),levelEl=document.querySelector('#level'),message=document.querySelector('#message');
-const N=17;
+const N=17;\nconst difficultySelect=document.querySelector('#difficulty');\nconst speeds={easy:220,hard:135,extreme:80};\nlet difficulty=localStorage.getItem('snake-difficulty')||'easy';\ndifficultySelect.value=difficulty;\nfunction currentSpeed(){const base=speeds[difficulty]||speeds.easy;return Math.max(difficulty==='easy'?130:difficulty==='hard'?90:55,base-Math.floor(score/50)*8)}\nfunction applySpeed(){if(running){clearInterval(timer);timer=setInterval(tick,currentSpeed())}}
 let snake=[],food,dir,nextDir,score=0,timer=null,running=false,paused=false,gameOver=false,resetTimer=null;
 let best=Number(localStorage.getItem('snake-best')||0);
 bestEl.textContent=best;
@@ -41,9 +41,9 @@ function tick(){
     food=randomFood();levelEl.textContent=String(1+Math.floor(score/50));
   }else snake.pop();
   draw();
-  if(timer){clearInterval(timer);timer=setInterval(tick,Math.max(75,160-Math.floor(score/50)*12))}
+  if(timer){clearInterval(timer);timer=setInterval(tick,currentSpeed())}
 }
-function start(){if(running||gameOver)return;paused=false;running=true;message.textContent='';timer=setInterval(tick,Math.max(75,160-Math.floor(score/50)*12))}
+function start(){if(running||gameOver)return;paused=false;running=true;message.textContent='';timer=setInterval(tick,currentSpeed())}
 function setDirection(name){
   if(gameOver)return;
   const map={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},d=map[name];
@@ -51,7 +51,7 @@ function setDirection(name){
   if(d.x!==-dir.x||d.y!==-dir.y)nextDir=d;
   if(!running&&!paused)start();
 }
-document.querySelector('#start').onclick=start;
+difficultySelect.addEventListener('change',()=>{difficulty=difficultySelect.value;localStorage.setItem('snake-difficulty',difficulty);applySpeed()});\ndocument.querySelector('#start').onclick=start;
 document.querySelector('#pause').onclick=()=>{if(gameOver)return;if(running){stop();paused=true;message.textContent='PAUSED'}else if(paused)start()};
 document.querySelector('#reset').onclick=init;
 document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>setDirection(b.dataset.dir)));
