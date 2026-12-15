@@ -1,7 +1,5 @@
-# SNAKE-S
+# SNAKE 1
 
-A small, browser-based Snake game. No dependencies or build step required.
+A retro LCD-style Snake game for Android. Use the D-pad, swipe gestures, or keyboard arrows. Includes score, saved high score, pause/resume, restart, and increasing difficulty.
 
-## Play
-
-Open `index.html` in a browser. Use the arrow keys or **WASD** to steer, and **Space** to pause. On a touch screen, use the on-screen arrow buttons. Your best score is saved in the browser.
+GitHub Actions builds a debug APK on every push to main. Open Actions and download the Snake-1-APK artifact from a successful run.
