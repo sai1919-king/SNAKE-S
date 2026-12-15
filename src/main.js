@@ -1,6 +1,12 @@
 import './style.css';
 const board=document.querySelector('#board'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),levelEl=document.querySelector('#level'),message=document.querySelector('#message');
-const N=17;\nconst difficultySelect=document.querySelector('#difficulty');\nconst speeds={easy:220,hard:135,extreme:80};\nlet difficulty=localStorage.getItem('snake-difficulty')||'easy';\ndifficultySelect.value=difficulty;\nfunction currentSpeed(){const base=speeds[difficulty]||speeds.easy;return Math.max(difficulty==='easy'?130:difficulty==='hard'?90:55,base-Math.floor(score/50)*8)}\nfunction applySpeed(){if(running){clearInterval(timer);timer=setInterval(tick,currentSpeed())}}
+const N=17;
+const difficultySelect=document.querySelector('#difficulty');
+const speeds={easy:220,hard:135,extreme:80};
+let difficulty=localStorage.getItem('snake-difficulty')||'easy';
+difficultySelect.value=difficulty;
+function currentSpeed(){const base=speeds[difficulty]||speeds.easy;return Math.max(difficulty==='easy'?130:difficulty==='hard'?90:55,base-Math.floor(score/50)*8)}
+function applySpeed(){if(running){clearInterval(timer);timer=setInterval(tick,currentSpeed())}}
 let snake=[],food,dir,nextDir,score=0,timer=null,running=false,paused=false,gameOver=false,resetTimer=null;
 let best=Number(localStorage.getItem('snake-best')||0);
 bestEl.textContent=best;
